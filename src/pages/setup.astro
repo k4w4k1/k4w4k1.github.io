@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pcSpecs = [
+  { label: 'CPU', value: 'Intel Core i7-13700F' },
+  { label: 'GPU', value: 'Radeon RX 9070 XT' },
+  { label: 'Memory', value: '32GB' },
+  { label: 'Storage', value: '1TB SSD + 2TB SSD' },
+  { label: 'Case', value: 'MONTECH XR Black' },
+  { label: 'PSU', value: 'SilverStone DA750 GOLD' },
+];
+
+const environments = [
+  {
+    title: 'Gaming PC',
+    description: 'デスクトップPCはゲーム用として運用。Radeon RX 9070 XTを使って、重めのゲームも快適に遊べる環境を目指しています',
+    icon: '🎮',
+    tags: ['Desktop', 'Radeon', 'RX 9070 XT', 'Gaming'],
+  },
+  {
+    title: 'Development Mac',
+    description: '普段のWeb制作やプログラミングは、このMacBookを中心に進めています。Astroでのサイト制作もここで作業しています',
+    icon: '💻',
+    tags: ['MacBook', 'Astro', 'GitHub', 'VS Code'],
+  },
+  {
+    title: 'Research / Lab PC',
+    description: '研究関連でWindows環境が必要なときは研究室のPCを使用。現在はP-NUCLEO-IHM03を使ったモータ制御実験で利用しています',
+    icon: '🔬',
+    tags: ['Windows', 'STM32', 'P-NUCLEO-IHM03', 'Research'],
+  },
+];
+
+const futurePlans = [
+  'デスクトップPCはゲーム用として、冷却やファン構成を整える',
+  'MacBookでの開発環境を整理して、Web制作や研究メモを書きやすくする',
+  '研究室PCで行うWindows実験の内容をWorksやBlogに軽くまとめる',
+  'PC内部写真、デスク写真、MacBook作業環境の写真を掲載する',
+];
+---
+
+<BaseLayout title="Setup | k4w4k1 base">
+  <section class="animate-fade-up py-10">
+    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur">
+      <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.9)]"></span>
+      PC, desk, gaming, and dev environment
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+      <div>
+        <p class="mb-3 text-sm text-cyan-300">Setup</p>
+        <h1 class="text-4xl font-bold tracking-tight md:text-6xl">
+          PCとデスク環境
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
+          デスクトップPCはゲーム用、ノートPCはMacBook Airを開発用として使い分けています。研究でWindows環境が必要なときは研究室のPCを使っています
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#main-pc" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-cyan-100">
+            Gaming PC
+          </a>
+          <a href="#environment" class="rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-white/10">
+            Environment
+          </a>
+        </div>
+      </div>
+
+      <div class="relative min-h-[280px]">
+        <div class="absolute right-0 top-0 w-72 rounded-3xl border border-white/10 bg-white/10 p-5 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl animate-float-slow">
+          <p class="text-sm text-cyan-300">Gaming PC</p>
+          <h2 class="mt-2 text-2xl font-bold">Radeon Build</h2>
+          <p class="mt-3 text-sm leading-6 text-zinc-300">
+            ゲーム用デスクトップ。i7-13700F / RX 9070 XT / 32GB RAM
+          </p>
+
+          <div class="mt-5 grid grid-cols-3 gap-3">
+            <div class="h-16 rounded-2xl bg-cyan-400/20"></div>
+            <div class="h-16 rounded-2xl bg-blue-400/20"></div>
+            <div class="h-16 rounded-2xl bg-purple-400/20"></div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-56 rounded-3xl border border-white/10 bg-zinc-900/80 p-5 shadow-2xl shadow-blue-500/10 backdrop-blur-xl animate-float">
+          <p class="text-sm text-blue-300">Workflow</p>
+          <h2 class="mt-2 text-xl font-bold">Gaming / Dev / Lab</h2>
+          <p class="mt-3 text-sm leading-6 text-zinc-400">
+            用途ごとに環境を分けて使うスタイル
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="main-pc" class="mt-14">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Gaming PC</p>
+        <h2 class="text-2xl font-bold">ゲーム用デスクトップPC構成</h2>
+      </div>
+      <p class="text-sm text-zinc-500">gaaming desktop build</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {pcSpecs.map((spec) => (
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+          <p class="text-sm text-zinc-500">{spec.label}</p>
+          <p class="mt-2 text-xl font-bold">{spec.value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="environment" class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-blue-300">Workflow</p>
+        <h2 class="text-2xl font-bold">用途ごとの使い分け</h2>
+      </div>
+      <p class="text-sm text-zinc-500">gaming / development / research</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {environments.map((item) => (
+        <article class="group rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/10 hover:shadow-2xl hover:shadow-cyan-500/10">
+          <p class="text-3xl">{item.icon}</p>
+          <h3 class="mt-4 text-2xl font-bold transition group-hover:text-cyan-300">
+            {item.title}
+          </h3>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">
+            {item.description}
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-purple-300">Gallery</p>
+        <h2 class="text-2xl font-bold">写真を入れる予定の場所</h2>
+      </div>
+      <p class="text-sm text-zinc-500">coming soon</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      <div class="rounded-3xl border border-dashed border-white/15 bg-white/5 p-6">
+        <div class="flex h-40 items-center justify-center rounded-2xl bg-white/5 text-zinc-500">
+          PC内部写真
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-dashed border-white/15 bg-white/5 p-6">
+        <div class="flex h-40 items-center justify-center rounded-2xl bg-white/5 text-zinc-500">
+          デスク写真
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-dashed border-white/15 bg-white/5 p-6">
+        <div class="flex h-40 items-center justify-center rounded-2xl bg-white/5 text-zinc-500">
+          周辺機器写真
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-20 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur md:p-8">
+    <div class="grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Future Plans</p>
+        <h2 class="text-2xl font-bold">今後やりたいこと</h2>
+      </div>
+
+      <ul class="space-y-4 text-zinc-300">
+        {futurePlans.map((plan) => (
+          <li class="flex gap-3">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]"></span>
+            <span>{plan}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

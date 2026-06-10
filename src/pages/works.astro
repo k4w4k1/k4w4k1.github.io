@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const workPosts = await getCollection('blog', ({ data }) => {
+  return !data.draft && data.category === 'works';
+});
+
+workPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const works = [
+  {
+    title: 'EVバス電費シミュレータ',
+    category: 'Research',
+    status: 'Research',
+    description: '公開諸元と物理式を使って、EVバスの消費電力や電費を簡易的に推定する研究・開発',
+    tags: ['EV', 'Python', 'Simulation'],
+    link: 'https://github.com/k4w4k1',
+    gradient: 'from-emerald-400/25 via-cyan-400/15 to-blue-400/20',
+  },
+  {
+    title: '自動運転ミニカー',
+    category: 'Embedded',
+    status: 'Planning / Dev',
+    description: 'ESP32やSTM32、センサ、モータドライバを使った小型車両開発。SDVのスケールダウンを目指す',
+    tags: ['ESP32', 'STM32', 'Motor'],
+    link: 'https://github.com/k4w4k1',
+    gradient: 'from-blue-400/25 via-purple-400/15 to-cyan-400/20',
+  },
+  {
+    title: 'STM32モータ制御実験',
+    category: 'Research / Lab',
+    status: 'Experiment',
+    description: 'P-NUCLEO-IHM03を使った三相モータ制御実験。研究室PCのWindows環境で実験中',
+    tags: ['STM32', 'Motor Control', 'P-NUCLEO-IHM03'],
+    link: 'https://github.com/k4w4k1',
+    gradient: 'from-purple-400/25 via-blue-400/15 to-zinc-400/20',
+  },
+  {
+    title: 'k4w4k1 base',
+    category: 'Web',
+    status: 'Building',
+    description: 'AstroとTailwind CSSで作っている個人サイト。ゲーム、ガジェット、開発メモをまとめる場所',
+    tags: ['Astro', 'Tailwind CSS', 'GitHub Pages'],
+    link: 'https://github.com/k4w4k1/k4w4k1.github.io',
+    gradient: 'from-cyan-400/25 via-blue-400/15 to-purple-400/20',
+  },
+];
+
+const areas = [
+  {
+    title: 'EV / Simulation',
+    description: 'EVバスの電費推定、回生ブレーキ、車両運動モデルなど',
+    icon: '🚌',
+  },
+  {
+    title: 'Embedded / Motor',
+    description: 'ESP32、STM32、モータドライバ、センサを使った小型実験',
+    icon: '⚙️',
+  },
+  {
+    title: 'Web / Notes',
+    description: 'Astro、GitHub Pages、Markdownを使った個人サイト制作',
+    icon: '🌐',
+  },
+];
+
+const futureWorks = [
+  'EVバス電費シミュレータの内容を整理してGitHubにまとめる',
+  'STM32モータ制御実験の手順や気づきをBlogに残す',
+  '自動運転ミニカーの構成を少しずつ具体化する',
+  'Worksから各GitHubリポジトリへ自然に飛べるようにする',
+];
+---
+
+<BaseLayout title="Works | k4w4k1 base">
+  <section class="animate-fade-up py-10">
+    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur">
+      <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.9)]"></span>
+      projects, research notes, and dev logs
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center">
+      <div>
+        <p class="mb-3 text-sm text-cyan-300">Works</p>
+
+        <h1 class="text-4xl font-bold tracking-tight md:text-6xl">
+          作ったものと<br />
+          取り組んでいること
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
+          研究や開発で作ったものを軽く紹介します。詳しいコードや資料はGitHubにまとめていきます
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#works" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-cyan-100">
+            Works
+          </a>
+          <a href="https://github.com/k4w4k1" class="rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-white/10">
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-5 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <p class="text-sm text-cyan-300">Dev Stack</p>
+              <h2 class="mt-1 text-xl font-bold">Tools I use</h2>
+            </div>
+            <span class="rounded-full bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200">
+              active
+            </span>
+          </div>
+
+          <div class="grid gap-3">
+            {['Python / Simulation', 'ESP32 / STM32', 'Astro / GitHub Pages'].map((item) => (
+              <div class="rounded-2xl border border-white/10 bg-zinc-950/70 p-4 transition hover:bg-white/10">
+                <p class="font-bold">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-cyan-400/20 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-5 -left-4 h-28 w-28 rounded-full bg-purple-400/20 blur-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="mt-16">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Featured Works</p>
+        <h2 class="text-2xl font-bold">主な取り組み</h2>
+      </div>
+      <p class="text-sm text-zinc-500">overview</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {works.map((work) => (
+        <article class="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/10 hover:shadow-2xl hover:shadow-cyan-500/10">
+          <div class={`h-36 bg-gradient-to-br ${work.gradient} p-5`}>
+            <div class="flex h-full flex-col justify-between">
+              <span class="w-fit rounded-full bg-black/20 px-3 py-1 text-xs text-white/80 backdrop-blur">
+                {work.status}
+              </span>
+
+              <div>
+                <p class="text-sm text-white/70">{work.category}</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">
+                  {work.title}
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5">
+            <p class="text-sm leading-7 text-zinc-400">
+              {work.description}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {work.tags.map((tag) => (
+                <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <a href={work.link} class="mt-5 inline-block text-sm font-bold text-cyan-300 transition hover:text-cyan-200">
+              GitHubを見る →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-blue-300">Areas</p>
+        <h2 class="text-2xl font-bold">興味のある領域</h2>
+      </div>
+      <p class="text-sm text-zinc-500">research / embedded / web</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {areas.map((area) => (
+        <article class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+          <p class="text-4xl">{area.icon}</p>
+          <h3 class="mt-5 text-2xl font-bold">{area.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">
+            {area.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-emerald-300">Works Articles</p>
+        <h2 class="text-2xl font-bold">開発・研究メモ</h2>
+      </div>
+      <a href="/blog" class="text-sm font-bold text-blue-300 transition hover:text-blue-200">
+        Blogを見る →
+      </a>
+    </div>
+
+    {workPosts.length > 0 ? (
+      <div class="grid gap-5 md:grid-cols-3">
+        {workPosts.map((post) => (
+          <a href={`/blog/${post.id}`} class="group rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/10 hover:shadow-2xl hover:shadow-emerald-500/10">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">
+                {post.data.category}
+              </span>
+              <time class="text-xs text-zinc-500">
+                {post.data.date.toLocaleDateString('ja-JP')}
+              </time>
+            </div>
+
+            <h3 class="mt-5 text-xl font-bold transition group-hover:text-emerald-300">
+              {post.data.title}
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-zinc-400">
+              {post.data.description}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {post.data.tags.map((tag) => (
+                <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6 text-zinc-400">
+        まだ開発・研究メモはありません。作ったものや実験メモを追加していく予定です
+      </div>
+    )}
+  </section>
+
+  <section class="mt-20 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur md:p-8">
+    <div class="grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Next</p>
+        <h2 class="text-2xl font-bold">今後やりたいこと</h2>
+        <p class="mt-3 text-sm leading-6 text-zinc-500">
+          研究・開発の内容は重くしすぎず、見返しやすい形で残していく予定
+        </p>
+      </div>
+
+      <ul class="space-y-4 text-zinc-300">
+        {futureWorks.map((item) => (
+          <li class="flex gap-3">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

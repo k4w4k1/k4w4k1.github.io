@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  {
+    name: 'GitHub',
+    url: 'https://github.com/k4w4k1',
+    description: '開発プロジェクトやコード置き場',
+  },
+];
+---
+
+<BaseLayout title="Links | k4w4k1 base">
+  <section>
+    <p class="mb-3 text-sm text-blue-300">Links</p>
+    <h1 class="text-4xl font-bold">リンク</h1>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {links.map((link) => (
+        <a href={link.url} class="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10">
+          <h2 class="font-bold">{link.name}</h2>
+          <p class="mt-2 text-sm text-zinc-400">{link.description}</p>
+          <p class="mt-2 text-xs text-zinc-500">{link.url}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

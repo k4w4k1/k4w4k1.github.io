@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const reviewPosts = await getCollection('blog', ({ data }) => {
+  return !data.draft && data.category === 'review';
+});
+
+reviewPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const featuredReviews = [
+  {
+    title: 'Radeon RX 9070 XT',
+    category: 'PC Parts',
+    status: 'Using',
+    description: 'ゲーム用デスクトップPCのGPUとして導入。重めのゲームを快適に遊ぶための中心パーツ',
+    rating: '★★★★★',
+    tags: ['GPU', 'Gaming PC', 'Radeon'],
+    gradient: 'from-red-400/30 via-orange-400/15 to-purple-400/20',
+  },
+  {
+    title: 'EarFun Air Pro 3',
+    category: 'Gadget',
+    status: 'Daily',
+    description: '普段使いしているイヤホン。ノイズキャンセリングを常時オンで使用中',
+    rating: '★★★★☆',
+    tags: ['Earphone', 'ANC', 'Daily Use'],
+    gradient: 'from-blue-400/30 via-cyan-400/15 to-zinc-400/20',
+  },
+  {
+    title: 'Adizero Boston 13',
+    category: 'Running',
+    status: 'Using',
+    description: 'ランニング用シューズ。走りやすさや普段の使い勝手も含めて記録したい',
+    rating: '★★★★☆',
+    tags: ['Running', 'Shoes', 'Training'],
+    gradient: 'from-lime-400/25 via-emerald-400/15 to-cyan-400/20',
+  },
+];
+
+const categories = [
+  {
+    title: 'PC Parts',
+    icon: '🧩',
+    description: 'GPU、ケース、電源、ファンなど、PCパーツの使用感',
+    items: ['GPU', 'Case', 'PSU', 'Fan'],
+  },
+  {
+    title: 'Gadgets',
+    icon: '🎧',
+    description: 'イヤホン、スマートウォッチ、周辺機器などのガジェット',
+    items: ['Earphone', 'Watch', 'Audio', 'Accessories'],
+  },
+  {
+    title: 'Desk Items',
+    icon: '🖥️',
+    description: 'デスク環境を整えるために買ったもの、使っているもの',
+    items: ['Desk', 'Monitor', 'Cable', 'Chair'],
+  },
+  {
+    title: 'Running',
+    icon: '👟',
+    description: 'ランニング用品、シューズ、ウェアなどの記録',
+    items: ['Shoes', 'Wear', 'Health', 'Training'],
+  },
+];
+
+const reviewPolicy = [
+  {
+    title: '実際に使った感想',
+    description: 'スペック表だけではなく、使ってみてどう感じたかを中心に書く',
+  },
+  {
+    title: '良かった点と微妙な点',
+    description: '買ってよかったところだけでなく、気になったところも残す',
+  },
+  {
+    title: 'どんな人に合うか',
+    description: '自分の用途に合ったか、他の人にもおすすめできるかを整理する',
+  },
+];
+
+const wantToReview = [
+  'MONTECH XR Black',
+  'SAPPHIRE PULSE RX 9070 XT',
+  'EarFun Air Pro 3',
+  'ランニングシューズ',
+  'デスク周りのケーブル整理用品',
+  '今後追加するケースファン',
+];
+---
+
+<BaseLayout title="Reviews | k4w4k1 base">
+  <section class="animate-fade-up py-10">
+    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur">
+      <span class="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_16px_rgba(192,132,252,0.9)]"></span>
+      gadgets, PC parts, and things I bought
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center">
+      <div>
+        <p class="mb-3 text-sm text-purple-300">Reviews</p>
+
+        <h1 class="text-4xl font-bold tracking-tight md:text-6xl">
+          買ったものと<br />
+          使っているもの
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
+          買ったものや使っているものを並べるレビュー棚。詳しい使用感はBlog記事としてまとめています
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#featured" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-purple-100">
+            Featured
+          </a>
+          <a href="#categories" class="rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-purple-300/60 hover:bg-white/10">
+            Categories
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-2xl shadow-purple-500/10 backdrop-blur-xl">
+          <div class="mb-4 flex items-center justify-between px-2">
+            <div>
+              <p class="text-sm text-purple-300">Review Shelf</p>
+              <h2 class="mt-1 text-xl font-bold">Recently Used</h2>
+            </div>
+            <span class="rounded-full bg-purple-400/10 px-3 py-1 text-xs text-purple-200">
+              items
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            {featuredReviews.map((item) => (
+              <div class="group grid grid-cols-[88px_1fr] gap-4 rounded-3xl border border-white/10 bg-zinc-950/70 p-3 transition duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/10">
+                <div class={`h-24 rounded-2xl bg-gradient-to-br ${item.gradient}`}></div>
+
+                <div class="flex flex-col justify-center">
+                  <div class="flex items-center gap-2">
+                    <p class="text-xs text-purple-300">{item.category}</p>
+                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-zinc-300">
+                      {item.status}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-1 font-bold transition group-hover:text-purple-300">
+                    {item.title}
+                  </h3>
+
+                  <p class="mt-1 text-xs text-zinc-500">
+                    {item.rating}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-purple-400/20 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-5 -left-4 h-28 w-28 rounded-full bg-blue-400/20 blur-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="mt-16">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-purple-300">Featured Reviews</p>
+        <h2 class="text-2xl font-bold">レビュー候補</h2>
+      </div>
+      <p class="text-sm text-zinc-500">items in use</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {featuredReviews.map((item) => (
+        <article class="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
+          <div class={`h-40 bg-gradient-to-br ${item.gradient} p-5`}>
+            <div class="flex h-full flex-col justify-between">
+              <span class="w-fit rounded-full bg-black/20 px-3 py-1 text-xs text-white/80 backdrop-blur">
+                {item.status}
+              </span>
+
+              <div>
+                <p class="text-sm text-white/70">{item.category}</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">
+                  {item.title}
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm text-purple-300">{item.rating}</p>
+              <p class="text-xs text-zinc-500">review soon</p>
+            </div>
+
+            <p class="mt-4 text-sm leading-7 text-zinc-400">
+              {item.description}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {item.tags.map((tag) => (
+                <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="categories" class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-blue-300">Categories</p>
+        <h2 class="text-2xl font-bold">レビューカテゴリ</h2>
+      </div>
+      <p class="text-sm text-zinc-500">what I review</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {categories.map((category) => (
+        <article class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+          <p class="text-4xl">{category.icon}</p>
+          <h3 class="mt-5 text-2xl font-bold">{category.title}</h3>
+
+          <p class="mt-4 leading-7 text-zinc-400">
+            {category.description}
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {category.items.map((item) => (
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+                {item}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur md:p-8">
+    <div class="grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
+      <div>
+        <p class="mb-2 text-sm text-purple-300">Review Style</p>
+        <h2 class="text-2xl font-bold">レビューの書き方</h2>
+        <p class="mt-3 text-sm leading-6 text-zinc-500">
+          実際に使ってどうだったかを中心に残す
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {reviewPolicy.map((policy) => (
+          <article class="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-1 hover:bg-white/10">
+            <h3 class="font-bold">{policy.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-zinc-400">
+              {policy.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-purple-300">Review Articles</p>
+        <h2 class="text-2xl font-bold">レビュー記事</h2>
+      </div>
+      <a href="/blog" class="text-sm font-bold text-blue-300 transition hover:text-blue-200">
+        Blogを見る →
+      </a>
+    </div>
+
+    {reviewPosts.length > 0 ? (
+      <div class="grid gap-5 md:grid-cols-3">
+        {reviewPosts.map((post) => (
+          <a href={`/blog/${post.id}`} class="group rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-purple-400/10 px-3 py-1 text-xs text-purple-300">
+                {post.data.category}
+              </span>
+              <time class="text-xs text-zinc-500">
+                {post.data.date.toLocaleDateString('ja-JP')}
+              </time>
+            </div>
+
+            <h3 class="mt-5 text-xl font-bold transition group-hover:text-purple-300">
+              {post.data.title}
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-zinc-400">
+              {post.data.description}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {post.data.tags.map((tag) => (
+                <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6 text-zinc-400">
+        まだレビュー記事はありません。買ったものや使っているものの感想を追加していく予定です
+      </div>
+    )}
+  </section>
+
+  <section class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Want to Review</p>
+        <h2 class="text-2xl font-bold">これから書きたいもの</h2>
+      </div>
+      <a href="/blog" class="text-sm font-bold text-blue-300 transition hover:text-blue-200">
+        Blogを見る →
+      </a>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      {wantToReview.map((item) => (
+        <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 transition hover:-translate-y-0.5 hover:bg-white/10">
+          {item}
+        </span>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

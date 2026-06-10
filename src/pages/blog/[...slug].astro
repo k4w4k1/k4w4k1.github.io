@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const categoryStyle = {
+  game: 'text-blue-300 bg-blue-400/10',
+  review: 'text-purple-300 bg-purple-400/10',
+  tech: 'text-cyan-300 bg-cyan-400/10',
+  works: 'text-emerald-300 bg-emerald-400/10',
+  diary: 'text-zinc-300 bg-white/10',
+};
+---
+
+<BaseLayout title={`${post.data.title} | k4w4k1 base`} description={post.data.description}>
+  <article class="mx-auto max-w-3xl animate-fade-up py-10">
+    <a href="/blog" class="mb-8 inline-block text-sm font-bold text-blue-300 transition hover:text-blue-200">
+      ← Blogに戻る
+    </a>
+
+    <header class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur md:p-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class={`rounded-full px-3 py-1 text-xs ${categoryStyle[post.data.category]}`}>
+          {post.data.category}
+        </span>
+
+        <time class="text-sm text-zinc-500">
+          {post.data.date.toLocaleDateString('ja-JP')}
+        </time>
+      </div>
+
+      <h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+        {post.data.title}
+      </h1>
+
+      <p class="mt-5 leading-8 text-zinc-300">
+        {post.data.description}
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {post.data.tags.map((tag) => (
+          <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-zinc-300">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </header>
+
+    <div class="mt-10 rounded-3xl border border-white/10 bg-zinc-950/50 p-6 leading-8 text-zinc-300 backdrop-blur md:p-8">
+      <div class="article-body">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

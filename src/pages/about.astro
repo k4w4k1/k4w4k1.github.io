@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const interests = [
+  {
+    title: 'Games',
+    description: 'オープンワールド、車、サンドボックス系のゲームが好きです',
+    icon: '🎮',
+  },
+  {
+    title: 'Gadgets / PC',
+    description: 'PCパーツ、イヤホン、デスク環境などを少しずつ整えています',
+    icon: '🖥️',
+  },
+  {
+    title: 'Development',
+    description: 'Web制作、組込み開発、マイコン、モータ制御などに興味があります',
+    icon: '🛠️',
+  },
+  {
+    title: 'Research',
+    description: 'EVバスの電費シミュレーションや回生ブレーキに関する研究に取り組んでいます',
+    icon: '🚌',
+  },
+];
+
+const techStack = [
+  'Astro',
+  'Tailwind CSS',
+  'GitHub Pages',
+  'Python',
+  'C',
+  'ESP32',
+  'STM32',
+  'VS Code',
+  'MacBook',
+];
+
+const siteRules = [
+  {
+    title: 'このサイト',
+    description: 'ゲーム、ガジェット、PC環境、開発メモをゆるく記録する場所',
+  },
+  {
+    title: 'GitHub',
+    description: 'コード、README、開発プロジェクトの詳細を置く場所',
+  },
+  {
+    title: 'Blog',
+    description: '個別の感想、レビュー、技術メモ、作業ログを書く場所',
+  },
+];
+---
+
+<BaseLayout title="About | k4w4k1 base">
+  <section class="animate-fade-up py-10">
+    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur">
+      <span class="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_16px_rgba(96,165,250,0.9)]"></span>
+      about this site and me
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center">
+      <div>
+        <p class="mb-3 text-sm text-blue-300">About</p>
+
+        <h1 class="text-4xl font-bold tracking-tight md:text-6xl">
+          k4w4k1 base<br />
+          について
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
+          ゲーム、PC、ガジェット、開発メモをゆるく記録する個人サイトです
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/blog" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-blue-100">
+            Blogを見る
+          </a>
+          <a href="https://github.com/k4w4k1" class="rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-blue-300/60 hover:bg-white/10">
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
+          <p class="text-sm text-blue-300">Profile</p>
+          <h2 class="mt-2 text-2xl font-bold">情報系大学院生</h2>
+
+          <p class="mt-4 leading-8 text-zinc-300">
+            EV、組込み、車載ソフトウェア、Web制作に興味があります
+          </p>
+
+          <div class="mt-6 grid gap-3">
+            <div class="rounded-2xl border border-white/10 bg-zinc-950/70 p-4">
+              <p class="text-sm text-zinc-500">Main development</p>
+              <p class="mt-1 font-bold">MacBook / VS Code / GitHub</p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-zinc-950/70 p-4">
+              <p class="text-sm text-zinc-500">Gaming</p>
+              <p class="mt-1 font-bold">Desktop PC / Radeon RX 9070 XT</p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-zinc-950/70 p-4">
+              <p class="text-sm text-zinc-500">Research</p>
+              <p class="mt-1 font-bold">EV simulation / STM32 experiments</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-blue-400/20 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-5 -left-4 h-28 w-28 rounded-full bg-purple-400/20 blur-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-purple-300">Interests</p>
+        <h2 class="text-2xl font-bold">興味のあること</h2>
+      </div>
+      <p class="text-sm text-zinc-500">what I like</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-4">
+      {interests.map((item) => (
+        <article class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+          <p class="text-4xl">{item.icon}</p>
+          <h3 class="mt-5 text-xl font-bold">{item.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">
+            {item.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Site Concept</p>
+        <h2 class="text-2xl font-bold">このサイトの使い方</h2>
+      </div>
+      <p class="text-sm text-zinc-500">site / github / blog</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {siteRules.map((rule) => (
+        <article class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+          <h3 class="text-2xl font-bold">{rule.title}</h3>
+          <p class="mt-4 text-sm leading-7 text-zinc-400">
+            {rule.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur md:p-8">
+    <div class="grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
+      <div>
+        <p class="mb-2 text-sm text-blue-300">Tech Stack</p>
+        <h2 class="text-2xl font-bold">使っているもの・触っているもの</h2>
+        <p class="mt-3 text-sm leading-6 text-zinc-500">
+          サイト制作、研究、組込み開発で使っている技術やツール
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        {techStack.map((tech) => (
+          <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 transition hover:-translate-y-0.5 hover:bg-white/10">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-20 rounded-3xl border border-white/10 bg-gradient-to-br from-blue-400/10 via-purple-400/10 to-cyan-400/10 p-6 backdrop-blur md:p-8">
+    <div class="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+      <div>
+        <p class="mb-2 text-sm text-cyan-300">Links</p>
+        <h2 class="text-2xl font-bold">詳しい開発内容はGitHubへ</h2>
+        <p class="mt-4 leading-8 text-zinc-300">
+          このサイトでは軽めの紹介や日々の記録を中心に、コードや詳細な開発メモはGitHubにまとめていきます
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href="https://github.com/k4w4k1" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-cyan-100">
+          GitHubを見る
+        </a>
+        <a href="/works" class="rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
+          Worksを見る
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
