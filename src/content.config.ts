@@ -10,7 +10,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.date(),
-    category: z.enum(['diary', 'game', 'review', 'tech', 'works']),
+    category: z.enum(['diary', 'game', 'review', 'works']),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

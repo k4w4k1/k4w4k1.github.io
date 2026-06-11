@@ -2,7 +2,7 @@
 title: "AIと会話しながら個人サイトを作った"
 description: "サイト制作の文法をほとんど知らない状態から、生成AIへの自然言語指示だけで個人サイトを作った記録"
 date: 2026-06-10
-category: "tech"
+category: "works"
 tags: ["AI", "Astro", "Web制作", "GitHub Pages"]
 draft: false
 ---
